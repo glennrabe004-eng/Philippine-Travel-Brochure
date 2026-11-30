@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Philippines Digital Travel Brochure — Editorial Stylesheet
+   Minimalist, responsive, read-only visual showcase + print folio styles
+   ========================================================================== */
+
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #faf9f6;
+  color: #14171a;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Hide scrollbars cleanly for horizontal scroll strips on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero subtle entrance & ambient motion */
+.hero-bg-image {
+  transform: scale(1.03);
+  animation: heroSubtleDrift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroSubtleDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+/* Mouse scroll indicator dot animation */
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(10px);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.scroll-dot {
+  animation: scrollDot 2.2s var(--ease-editorial) infinite;
+}
+
+/* Header scroll transition */
+#site-header {
+  transition: background-color 0.4s var(--ease-editorial),
+              backdrop-filter 0.4s var(--ease-editorial),
+              border-color 0.4s var(--ease-editorial),
+              padding 0.4s var(--ease-editorial);
+}
+
+#site-header.is-scrolled {
+  background-color: rgba(11, 18, 21, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+/* Destination Card editorial hover */
+.destination-card {
+  transition: transform 0.5s var(--ease-editorial),
+              box-shadow 0.5s var(--ease-editorial),
+              opacity 0.4s var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .destination-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .destination-card:hover .card-image {
+    transform: scale(1.06);
+  }
+}
+
+.destination-card .card-image {
+  transition: transform 0.85s var(--ease-editorial);
+  will-change: transform;
+}
+
+/* Filter pill transitions */
+.filter-btn,
+.island-btn {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.filter-btn.is-active,
+.island-btn.is-active {
+  background-color: #14171a;
+  color: #ffffff;
+  border-color: #14171a;
+}
+
+/* Interactive Archipelago SVG Map Pins */
+.map-pin {
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.map-pin-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-editorial);
+}
+
+.map-pin:hover .map-pin-core,
+.map-pin.is-active .map-pin-core {
+  fill: #0d9488;
+}
+
+.map-pin.is-active .map-pin-ring {
+  opacity: 0.45;
+  transform: scale(1.75);
+}
+
+.map-pin-label {
+  font-size: 10px;
+  font-weight: 600;
+  fill: #334155;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  transition: fill 0.25s ease;
+}
+
+.map-pin:hover .map-pin-label,
+.map-pin.is-active .map-pin-label {
+  fill: #0f172a;
+}
+
+/* Bookmark button active state */
+.bookmark-btn.is-saved {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Modal transitions */
+.modal-backdrop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s var(--ease-editorial), visibility 0.35s var(--ease-editorial);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.4s var(--ease-editorial), transform 0.4s var(--ease-editorial);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Cinematic Showcase Reel Ken Burns animation */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.8%, -1.2%, 0);
+  }
+}
+
+.reel-slide-image {
+  animation: kenBurnsZoom 9s linear forwards;
+  will-change: transform;
+}
+
+.reel-slide-image.is-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle editorial scrollbar inside reader modal */
+.editorial-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.editorial-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* Mobile safe-area helper for bottom-sheet modals */
+.safe-bottom {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}
+
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 23, 26, 0.16);
+  border-radius: 9999px;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 23, 26, 0.3);
+}
+
+/* Reveal-on-scroll animation */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-image,
+  .scroll-dot,
+  .reel-slide-image {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   Editorial Print / Save as PDF Mode
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 1.2cm;
+    size: A4 portrait;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  #site-header,
+  #reader-modal,
+  #video-modal,
+  #watch-video-btn,
+  #destination-filters,
+  #destination-controls,
+  .bookmark-btn,
+  .scroll-dot,
+  .no-print {
+    display: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #explore {
+    min-height: auto !important;
+    height: 11cm !important;
+    page-break-after: always;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .hero-bg-image {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  #destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .destination-card,
+  section > div > div {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}
